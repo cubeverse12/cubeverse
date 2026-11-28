@@ -1,6 +1,6 @@
 /* Optional asset deployment: retain existing valid imagery until files are published. */
 (()=>{const current=document.currentScript;const base=new URL("assets/",current.src);const banner=new URL("minevora-banner-rc32-fix4.webp",base);const logo=new URL("minevora-logo-rc32-fix4.png",base);
-const captions={pl:"Kolorowy wilk w zbroi, zamek i leśny krajobraz — grafika z RC32 Medieval FIX 4. Podgląd ilustracji, nie zrzut aplikacji.",en:"Full-colour armoured wolf, castle and forest landscape from RC32 Medieval FIX 4. Artwork preview, not an app screenshot."};
+const captions={pl:"Kolorowy baner Medieval Forest z launchera RC32 HF30 — grafika z projektu, nie zrzut okna.",en:"Full-colour Medieval Forest banner from the RC32 HF30 launcher artwork, not an application screenshot."};
 const load=(url,ready)=>{const i=new Image();i.onload=()=>ready(url.href,i);i.src=url.href};
 document.addEventListener("DOMContentLoaded",()=>{
  const setCaption=()=>{const c=document.querySelector("[data-medieval-caption]");if(c&&c.dataset.loaded==="yes")c.textContent=captions[document.documentElement.lang==="en"?"en":"pl"]};
