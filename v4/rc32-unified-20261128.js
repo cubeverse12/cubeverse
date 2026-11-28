@@ -23,6 +23,8 @@ function svg(name){
 function updateIcon(node,name){
  if(!node||!name)return;
  const previous=node.querySelector("svg");
+ // The HTML already uses the shared launcher sprite; do not re-render icons on load.
+ if(previous?.querySelector("use"))return;
  if(previous)previous.replaceWith(svg(name));
  else node.prepend(svg(name));
 }
@@ -36,7 +38,7 @@ function activePage(){
 }
 function language(){return document.documentElement.lang.toLowerCase().startsWith("en")?"en":"pl";}
 const menu=[
- {id:"home",pl:"Home",en:"Home",to:""},
+ {id:"home",pl:"Start",en:"Home",to:""},
  {id:"features",pl:"Dodatki",en:"Add-ons",to:"#kategorie-dodatkow"},
  {id:"packs",pl:"Paczki",en:"Packs",to:"poradnik/#modpacki"},
  {id:"servers",pl:"Serwery",en:"Servers",to:"serwery/"}
@@ -55,6 +57,8 @@ function menuLink(item){
 }
 function makeBar(old){
  if(!old)return;
+ // Keep the server-rendered RC32 toolbar: avoid a visible style/layout change on load.
+ if(old.classList.contains("rc32-toolbar"))return;
  const nav=document.createElement("nav");nav.className="rc32-toolbar";nav.setAttribute("aria-label",language()==="pl"?"Główna nawigacja launchera":"Launcher-style main navigation");
  for(const item of menu)nav.append(menuLink(item));
  const dc=document.createElement("a");dc.className="rc32-top-dc";dc.href="https://discord.gg/M2fZVJBCqh";dc.target="_blank";dc.rel="noopener noreferrer";dc.title="Discord MINEVORA";dc.setAttribute("aria-label","Discord MINEVORA");
@@ -98,7 +102,7 @@ function railIcons(){
    else if(id!=="home"||activePage()!=="home")a.removeAttribute("aria-current");
   }
   const dc=rail.querySelector(".mv-rail-bottom");
-  if(dc){dc.replaceChildren();let im=document.createElement("img");im.src=discordIcon.href;im.alt="";im.className="rc32-rail-discord";dc.append(im);}
+  if(dc&&!dc.querySelector('img[src*="rc32-discord-official.svg"]')){dc.replaceChildren();let im=document.createElement("img");im.src=discordIcon.href;im.alt="";im.className="rc32-rail-discord";dc.append(im);}
  }else{
   const anchors=[...rail.querySelectorAll("a")];
   for(const a of anchors){
@@ -107,7 +111,7 @@ function railIcons(){
    if(id)updateIcon(a,id);
   }
   const dc=rail.querySelector(".rail-discord");
-  if(dc){dc.replaceChildren();const im=document.createElement("img");im.src=discordIcon.href;im.alt="";dc.append(im);}
+  if(dc&&!dc.querySelector('img[src*="rc32-discord-official.svg"]')){dc.replaceChildren();const im=document.createElement("img");im.src=discordIcon.href;im.alt="";dc.append(im);}
  }
 }
 function tileIcons(){
@@ -133,6 +137,7 @@ function brand(){
  if(!topbar)return;
  const old=topbar.querySelector("a.brand");
  if(!old)return;
+ if(old.querySelector(".rc32-brand-block"))return;
  const image=old.querySelector("img");
  const wrapper=document.createElement("span");wrapper.className="rc32-brand-block";
  const small=document.createElement("small");small.textContent="MINEVORA / MINECRAFT JAVA";
