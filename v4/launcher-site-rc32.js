@@ -1,5 +1,13 @@
 /* MINEVORA WWW — launcher-matched website behavior. Browser-safe, no Windows-only actions. */
 (()=>{'use strict';
+// Legacy bookmarks must open the corresponding page of the rebuilt RC32 interface.
+if(/\/v4\/(?:index\.html)?$/.test(location.pathname)&&location.hash){
+ const map={'#kategorie-dodatkow':'dodatki/','#funkcje':'dodatki/','#ui26-funkcje':'dodatki/',
+ '#skin-studio':'skin-studio/','#pvp-hud':'pvp-hud/','#serwery-minecraft':'serwery/',
+ '#modpacki':'paczki/','#aktualizacja-15611':'pobierz/','#pobierz':'pobierz/','#poradnik':'poradnik/','#host':'host/'};
+ const redirect=map[location.hash.toLowerCase()];
+ if(redirect)location.replace(new URL(redirect,location.href).href);
+}
 const langSelect=document.getElementById('lang');
 const text=(pl,en)=>document.documentElement.lang==='en'?en:pl;
 function applyLang(lang){lang=lang==='en'?'en':'pl';document.documentElement.lang=lang;try{localStorage.setItem('minevora_site_language',lang);}catch(_){ }
