@@ -67,6 +67,21 @@ function makeBar(old){
  old.replaceWith(nav);
  document.addEventListener("click",e=>{if(more.open&&!more.contains(e.target))more.open=false});
 }
+function makeMobileCatalogNav(){
+ const bar=document.querySelector(".shell .topbar");
+ if(!bar || bar.querySelector(".rc32-mobile-nav"))return;
+ const details=document.createElement("details");details.className="rc32-mobile-nav";
+ const summary=document.createElement("summary");summary.dataset.rc32Pl="Menu";summary.dataset.rc32En="Menu";summary.textContent="Menu";
+ const content=document.createElement("div");content.className="rc32-mobile-links";
+ for(const item of [...menu,...extra])content.append(menuLink(item));
+ const dc=document.createElement("a");dc.href="https://discord.gg/M2fZVJBCqh";dc.target="_blank";dc.rel="noopener noreferrer";
+ dc.dataset.rc32Pl="Discord";dc.dataset.rc32En="Discord";dc.append(svg("user"),document.createElement("span"));dc.querySelector("span").textContent="Discord";content.append(dc);
+ details.append(summary,content);
+ const picker=bar.querySelector(".language");
+ if(picker)bar.insertBefore(details,picker);else bar.append(details);
+ details.addEventListener("click",event=>{if(event.target.closest("a"))details.open=false});
+ document.addEventListener("click",event=>{if(details.open&&!details.contains(event.target))details.open=false});
+}
 function railIcons(){
  const rail=document.querySelector(".mv-rail")||document.querySelector(".shell>.rail");
  if(!rail)return;
@@ -141,6 +156,7 @@ function translate(){
 function run(){
  railIcons();tileIcons();brand();
  makeBar(document.querySelector(".desktop-nav")||document.querySelector(".shell .topbar nav"));
+ makeMobileCatalogNav();
  // Keep the existing mobile navigation and its independent menu actions.
  for(const a of document.querySelectorAll(".mobile-items a")){
   const t=(a.textContent||"").trim().toLowerCase();
