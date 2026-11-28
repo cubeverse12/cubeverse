@@ -1,0 +1,79 @@
+/* RC32 HF34: isolated styles for public server listings. */
+/* Server browser matches the actual RC32 HF29 Windows screen:
+   single-column dark matte rows, gold hairlines, green CTA and shared SVG icons. */
+.rc32-servers .rc32-public{margin:24px 0 48px;scroll-margin-top:88px;padding:0;border:1px solid #64714c;border-radius:8px;background:#101a14;overflow:hidden}
+.rc32-servers .rc32-public-banner{
+ height:125px;background:#132017 url("../assets/minevora-banner-rc32-original.svg") center 46%/cover no-repeat;
+ border-bottom:1px solid #aa955d;position:relative
+}
+.rc32-servers .rc32-public-banner:after{content:"";position:absolute;inset:0;border:6px solid transparent;pointer-events:none}
+.rc32-servers .rc32-public .section-heading{padding:21px 24px 8px;margin:0;align-items:center}
+.rc32-servers .rc32-public .section-heading h2{font-size:clamp(23px,2.1vw,31px);margin:5px 0}
+.rc32-servers .rc32-public .section-heading p{font-size:13px;color:#c1cfc2;max-width:900px}
+.rc32-servers .rc32-public-total{display:inline-flex;flex-shrink:0;border:1px solid #88734b;background:#26372b;color:#e7d598;font-size:12px;font-weight:750;padding:7px 12px;border-radius:7px}
+.rc32-servers .rc32-public-tools{display:grid;grid-template-columns:minmax(200px,1.6fr) minmax(130px,.8fr) minmax(130px,.65fr);gap:9px;padding:15px 24px}
+.rc32-servers .rc32-public-tools label{min-width:0;display:flex;flex-direction:column;gap:7px}
+.rc32-servers .rc32-public-tools label span{font-size:11px;font-weight:750;color:#e2dfcd}
+.rc32-servers .rc32-public-tools input,.rc32-servers .rc32-public-tools select{width:100%;min-height:40px;padding:8px 10px;color:#edf2e8;background:#17261d!important;border:1px solid #74754d!important;border-radius:7px;font:inherit;font-size:13px}
+.rc32-servers .rc32-public-tools input::placeholder{color:#a9b8a5}
+.rc32-servers .rc32-public-state{padding:7px 24px 13px;margin:0;font-size:12px;color:#bbd6b7;min-height:29px}
+.rc32-servers .rc32-public-list{display:grid;gap:7px;padding:0 24px}
+.rc32-servers .rc32-public-row{
+ display:grid;grid-template-columns:52px minmax(150px,1fr) minmax(105px,.45fr) auto;
+ grid-template-rows:auto auto;align-items:center;column-gap:14px;row-gap:4px;
+ background:#25352a;border:1px solid #526548;border-radius:8px;min-height:88px;padding:11px 14px
+}
+.rc32-servers .rc32-public-row:hover{border-color:#ae9c66;background:#2d4033}
+.rc32-servers .rc32-public-emblem{width:46px;height:46px;display:grid;place-items:center;background:#304631;border:1px solid #81794c;border-radius:6px;font-weight:800;font-size:18px;color:#e6d6a0;grid-row:1/span 2;overflow:hidden}
+.rc32-servers .rc32-public-emblem img{width:100%;height:100%;object-fit:cover}
+.rc32-servers .rc32-public-desc{min-width:0}
+.rc32-servers .rc32-public-desc h3{font-size:14px!important;margin:0 0 3px;font-weight:800;letter-spacing:0!important;overflow-wrap:anywhere}
+.rc32-servers .rc32-public-desc>p{font-size:12px!important;margin:0;color:#ced9cb!important;max-width:800px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc32-servers .rc32-public-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.rc32-servers .rc32-public-tags>span{font-size:10px;padding:2px 7px;border:1px solid #657551;background:#364c39;color:#e3d9ad;border-radius:5px}
+.rc32-servers .rc32-public-metrics{display:flex;flex-direction:column;gap:2px;align-items:flex-start;min-width:0}
+.rc32-servers .rc32-public-metrics strong{font-size:16px;color:#a9d69a}
+.rc32-servers .rc32-public-metrics span,.rc32-servers .rc32-public-metrics small{font-size:10px;color:#c3d6c1}
+.rc32-servers .rc32-public-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.rc32-servers .rc32-public-action{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ background:#303631;color:#f0f1e9;text-decoration:none;border:1px solid #6b715a;
+ border-radius:7px;padding:7px 9px;font-size:11px;font-weight:800;min-height:36px;cursor:pointer
+}
+.rc32-servers .rc32-public-action:hover{background:#405344;border-color:#aa955d}
+.rc32-servers .rc32-public-action:disabled{opacity:.58;cursor:progress}
+.rc32-servers .rc32-public-action.rc32-vote{background:linear-gradient(180deg,#9ac87a,#3f7849);border-color:#d0b470;color:#10231a}
+.rc32-servers .rc32-public-icon{width:16px;height:16px;fill:none;stroke:#dcc991;stroke-width:1.65}
+.rc32-servers .rc32-vote .rc32-public-icon{stroke:#213321}
+.rc32-servers .rc32-public-row-state{grid-column:2/span 3;grid-row:2;min-height:15px;color:#d5cf9c;font-size:11px}
+.rc32-servers .rc32-public-actions{padding:18px 24px 9px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.rc32-servers .rc32-public-actions a,.rc32-servers .rc32-public-actions button{font-size:12px;min-width:200px}
+.rc32-servers .rc32-public-credit{padding:0 24px 17px;color:#afc0b1;font-size:11px}
+.rc32-servers .rc32-public-credit a{color:#d9c88b}
+@media(max-width:1100px){
+ .rc32-servers .rc32-public-row{grid-template-columns:52px minmax(145px,1fr) minmax(95px,.36fr);row-gap:10px}
+ .rc32-servers .rc32-public-controls{grid-column:2/span 2;justify-content:flex-start}
+ .rc32-servers .rc32-public-row-state{grid-row:3}
+}
+@media(max-width:780px){
+ .rc32-servers .rc32-public .section-heading{display:block}
+ .rc32-servers .rc32-public-total{margin-top:12px}
+ .rc32-servers .rc32-public-tools{grid-template-columns:1fr 1fr}
+ .rc32-servers .rc32-public-tools label:first-child{grid-column:span 2}
+ .rc32-servers .rc32-public-row{grid-template-columns:46px minmax(0,1fr);padding:11px}
+ .rc32-servers .rc32-public-emblem{width:43px;height:43px}
+ .rc32-servers .rc32-public-metrics{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+ .rc32-servers .rc32-public-controls{grid-column:2}
+ .rc32-servers .rc32-public-row-state{grid-column:2}
+ .rc32-servers .rc32-public-desc>p{white-space:normal}
+}
+@media(max-width:520px){
+ .rc32-servers .rc32-public-banner{height:92px}
+ .rc32-servers .rc32-public .section-heading{padding:15px}
+ .rc32-servers .rc32-public-tools{padding:10px 15px;grid-template-columns:1fr}
+ .rc32-servers .rc32-public-tools label:first-child{grid-column:auto}
+ .rc32-servers .rc32-public-list{padding:0 12px}
+ .rc32-servers .rc32-public-state{padding:8px 14px}
+ .rc32-servers .rc32-public-actions{padding:14px}
+ .rc32-servers .rc32-public-credit{padding:0 14px 18px}
+}
