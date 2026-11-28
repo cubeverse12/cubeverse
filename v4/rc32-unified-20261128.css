@@ -124,3 +124,29 @@ body .rc32-mobile-links>a.rc32-current,body .rc32-mobile-links>a:hover{backgroun
 body .rc32-mobile-links svg{width:21px;height:21px;stroke:#d0b470;fill:none}
 @media(max-width:850px){body .shell .rc32-mobile-nav{display:block}body .shell .topbar nav.rc32-toolbar{display:none!important}}
 @media(max-width:500px){body .shell .topbar{display:flex;flex-wrap:wrap;justify-content:space-between}body .shell .topbar .language{margin-left:0}}
+
+/* HF31: stable first paint, precise launcher rail, no extra layout changes after JS. */
+body .mv-rail{width:64px!important;min-width:64px!important}
+body .shell{grid-template-columns:64px minmax(0,1fr)!important}
+body .shell>.rail{width:64px!important;min-width:64px!important}
+body .topbar .rc32-brand{display:inline-flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto;min-width:0!important;white-space:nowrap}
+body .topbar .rc32-brand>img{height:36px!important;width:36px!important;flex:0 0 36px;object-fit:contain!important;border-radius:7px!important}
+body .topbar .rc32-brand .rc32-brand-block{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;line-height:1.15!important}
+body .topbar .rc32-brand .rc32-brand-block small{font-size:9px!important;color:#c7b77f!important;letter-spacing:.045em!important;font-weight:800!important}
+body .topbar .rc32-brand .rc32-brand-block strong{font-size:14px!important;line-height:1.2!important;color:#f0f2ec!important;font-weight:800!important}
+body .topbar .desktop-nav.rc32-toolbar{align-items:center;gap:4px;min-height:40px}
+body .topbar .rc32-toolbar a{display:inline-flex;align-items:center;gap:8px;min-height:36px}
+body .topbar .rc32-toolbar a svg{height:19px;width:19px;flex:0 0 19px;stroke:#cfb87e}
+body .topbar .rc32-toolbar .rc32-more-menu a{display:flex}
+body .topbar .rc32-top-dc{padding:5px 8px}
+body .topbar .rc32-top-dc img{width:25px!important;height:25px!important}
+body .mv-rail a svg,body .shell .rail a svg{height:22px!important;width:22px!important;stroke:#d3bc7c!important}
+body .mv-rail-bottom img,body .rail-discord img{display:block;width:27px;height:26px;object-fit:contain}
+body .mobile-items a{display:flex;align-items:center;gap:9px}
+body .mobile-items a svg{width:19px;height:19px;flex:0 0 19px;stroke:#cfb87e;fill:none;stroke-width:1.7}
+body .mv-match-banner.mv-medieval-hero{border-radius:8px!important;overflow:hidden!important}
+body .mv-match-banner.mv-medieval-hero .mv-match-banner-art{width:100%!important;height:auto!important;aspect-ratio:1533 / 361!important;object-fit:contain!important;display:block!important}
+body .mv-match-banner.mv-medieval-hero [data-medieval-caption]{display:none!important}
+@media(max-width:950px){body .topbar .rc32-brand .rc32-brand-block small{display:none!important}}
+@media(max-width:850px){body .topbar .desktop-nav.rc32-toolbar{display:none!important}body .mv-rail{width:64px!important}}
+@media(max-width:500px){body .shell{grid-template-columns:1fr!important}body .shell>.rail{display:none!important}body .topbar .rc32-brand .rc32-brand-block strong{font-size:13px!important}}
