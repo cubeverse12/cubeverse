@@ -1,0 +1,66 @@
+name: Publish MINEVORA RC32 website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'CNAME'
+      - 'rc32/**'
+      - 'v4/**'
+      - '.github/workflows/minevora-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website repository
+        uses: actions/checkout@v4
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare site from the repository root
+        run: |
+          set -euo pipefail
+          mkdir -p _site/rc32 _site/v4
+          cp index.html CNAME _site/
+          cp -a rc32/. _site/rc32/
+          cp v4/index.html _site/v4/index.html
+          for section in dodatki paczki serwery skin-studio pvp-hud sklep ustawienia poradnik pobierz host; do
+            mkdir -p "_site/v4/$section"
+            cp "v4/$section/index.html" "_site/v4/$section/index.html"
+          done
+          mkdir -p _site/v4/data
+          cp v4/data/servers.json _site/v4/data/servers.json
+          touch _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/rc32/index.html
+          test -s _site/rc32/launcher-site-rc32.css
+          test -s _site/rc32/launcher-site-rc32.js
+          test -s _site/rc32/serwery/index.html
+          test -s _site/rc32/assets/rc32-hf29-source-icons.svg
+          test -s _site/CNAME
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
