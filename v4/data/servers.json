@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-28",
+  "edition": "Java",
+  "categories": [
+    "SkyBlock",
+    "BedWars",
+    "Survival",
+    "SMP",
+    "SkyWars",
+    "OneBlock",
+    "Lifesteal",
+    "BoxPvP",
+    "Duels",
+    "Parkour",
+    "Creative",
+    "Prison",
+    "RPG",
+    "Minigry",
+    "Inne"
+  ],
+  "items": []
+}
