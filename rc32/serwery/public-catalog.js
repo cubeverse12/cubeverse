@@ -15,7 +15,7 @@ let page=0, maxPage=1, count=0, loaded=[], seen=new Set(),busy=false,generation=
 const textEl=(tag,value,className)=>{const x=document.createElement(tag);x.textContent=value;if(className)x.className=className;return x;};
 function icon(id){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.classList.add("rc32-public-icon");
- const use=document.createElementNS("http://www.w3.org/2000/svg","use");use.setAttribute("href","../assets/rc32-launcher-icons.svg#"+id);svg.append(use);return svg;
+ const use=document.createElementNS("http://www.w3.org/2000/svg","use");use.setAttribute("href","../assets/rc32-hf29-source-icons.svg#"+id);svg.append(use);return svg;
 }
 function validHost(raw){
  const a=String(raw||"").trim().toLowerCase();
