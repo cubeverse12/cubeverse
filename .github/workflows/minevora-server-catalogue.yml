@@ -1,0 +1,38 @@
+name: MINEVORA server catalogue approval
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: minevora-server-catalogue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.label.name == 'server-approved' && startsWith(github.event.issue.title, '[ZGŁOSZENIE SERWERA] ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out current published branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Validate and publish moderator-approved issue
+        run: python3 scripts/publish_server_issue.py
+      - name: Commit catalogue update
+        run: |
+          if git diff --quiet -- v4/data/servers.json; then
+            echo "No new server to publish"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v4/data/servers.json
+          git commit -m "data(servers): publish approved server #${{ github.event.issue.number }}"
+          git push origin HEAD:main
