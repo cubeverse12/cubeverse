@@ -101,3 +101,14 @@ body .shell footer{background:var(--rc32-top)!important;border-color:var(--rc32-
 @media(max-width:850px){body .rc32-toolbar{display:none!important}body .rc32-mobile-title{display:inline}body .mv-rail{width:64px!important}body .shell{grid-template-columns:64px minmax(0,1fr)!important}body .shell>.rail{width:64px!important}}
 @media(max-width:500px){body .shell{grid-template-columns:1fr!important}body .shell>.rail{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* The actual 1533×361 RC32 HF30 banner, not the archived UI26 concept. */
+body .shell .hero-art{
+ background:#142119 url("./assets/minevora-banner-rc32-original.svg") center center / cover no-repeat!important;
+}
+body .mv-match-banner.mv-medieval-hero .mv-match-banner-art{
+ aspect-ratio:1533 / 361!important;
+ object-fit:cover!important;
+}
+body .rc32-rail-discord{width:25px;height:21px;object-fit:contain}
+body .shell .rail-discord img{width:25px;height:21px;object-fit:contain}
