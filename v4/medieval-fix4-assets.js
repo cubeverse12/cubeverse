@@ -1,5 +1,5 @@
 /* Optional asset deployment: retain existing valid imagery until files are published. */
-(()=>{const current=document.currentScript;const base=new URL("assets/",current.src);const banner=new URL("minevora-banner-rc32-fix4.webp",base);const logo=new URL("minevora-logo-rc32-fix4.png",base);
+(()=>{const current=document.currentScript;const base=new URL("assets/",current.src);const banner=new URL("minevora-banner-rc32-original.svg",base);const logo=new URL("minevora-logo-rc32-fix4.png",base);
 const captions={pl:"Kolorowy baner Medieval Forest z launchera RC32 HF30 — grafika z projektu, nie zrzut okna.",en:"Full-colour Medieval Forest banner from the RC32 HF30 launcher artwork, not an application screenshot."};
 const load=(url,ready)=>{const i=new Image();i.onload=()=>ready(url.href,i);i.src=url.href};
 document.addEventListener("DOMContentLoaded",()=>{
