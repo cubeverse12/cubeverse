@@ -131,10 +131,11 @@ $("#category").addEventListener("change",e=>{active=e.target.value;render();});
 $("#sort").addEventListener("change",render);
 $("#submit-form").addEventListener("submit",e=>{
  e.preventDefault();const f=e.currentTarget;
- const s={name:f.elements.name.value.trim(),address:f.elements.address.value.trim().toLowerCase(),category:f.elements.category.value,version:f.elements.version.value.trim(),description:f.elements.description.value.trim(),website:f.elements.website.value.trim()};
+ const val=key=>String(f.elements.namedItem(key)?.value||"").trim();
+ const s={name:val("name"),address:val("address").toLowerCase(),category:val("category"),version:val("version"),description:val("description"),website:val("website")};
  const out=$("#form-status");
- if(!publicAddress(s.address)){out.textContent=t("invalid");f.elements.address.focus();return;}
- if(!CATEGORIES.includes(s.category)||s.name.length<3||s.description.length<20||!f.elements.owner.checked){out.textContent=lang==="pl"?"Sprawdź wymagane pola.":"Check the required fields.";return;}
+ if(!publicAddress(s.address)){out.textContent=t("invalid");f.elements.namedItem("address")?.focus();return;}
+ if(!CATEGORIES.includes(s.category)||s.name.length<3||s.description.length<20||!f.elements.namedItem("owner")?.checked){out.textContent=lang==="pl"?"Sprawdź wymagane pola.":"Check the required fields.";return;}
  out.textContent=t("github");openIssue("[ZGŁOSZENIE SERWERA] "+s.name,issueBody(s));
 });
 translate();load();
