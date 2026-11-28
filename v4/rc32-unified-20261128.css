@@ -112,3 +112,15 @@ body .mv-match-banner.mv-medieval-hero .mv-match-banner-art{
 }
 body .rc32-rail-discord{width:25px;height:21px;object-fit:contain}
 body .shell .rail-discord img{width:25px;height:21px;object-fit:contain}
+
+/* Keep the catalogue accessible when the desktop launcher-style bar is hidden. */
+body .rc32-mobile-nav{display:none;position:relative;flex:0 0 auto;z-index:70}
+body .rc32-mobile-nav summary{list-style:none;cursor:pointer;padding:8px 12px;background:#293c2f;border:1px solid #88734b;border-radius:7px;color:#f0ebd7;font-size:13px;font-weight:800}
+body .rc32-mobile-nav summary::-webkit-details-marker{display:none}
+body .rc32-mobile-nav[open]>summary{background:#3b5140}
+body .rc32-mobile-links{position:absolute;right:0;top:calc(100% + 7px);min-width:205px;padding:8px;display:grid;gap:4px;background:#192a20;border:1px solid #aa955d;border-radius:8px;box-shadow:0 12px 25px #000b}
+body .rc32-mobile-links>a{display:flex;align-items:center;gap:9px;min-height:38px;padding:7px 10px;border-radius:6px;color:#eff0e6;text-decoration:none;font-size:13px}
+body .rc32-mobile-links>a.rc32-current,body .rc32-mobile-links>a:hover{background:#395540}
+body .rc32-mobile-links svg{width:21px;height:21px;stroke:#d0b470;fill:none}
+@media(max-width:850px){body .shell .rc32-mobile-nav{display:block}body .shell .topbar nav.rc32-toolbar{display:none!important}}
+@media(max-width:500px){body .shell .topbar{display:flex;flex-wrap:wrap;justify-content:space-between}body .shell .topbar .language{margin-left:0}}
