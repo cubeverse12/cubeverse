@@ -1,4 +1,4 @@
-/* MINEVORA RC32: public Java server directory — same CORS API as desktop launcher.
+/* MINEVORA RC32: public Java server directory — website-only public listing; no desktop launcher integration.
    Community submissions stay on the moderated JSON feed; the public API is read-only.
    No fake servers or fabricated real-time status. */
 (()=>{"use strict";
