@@ -129,3 +129,24 @@ button:disabled{cursor:not-allowed;opacity:.7}
 .rc32-main{content-visibility:visible!important;contain:none!important}
 .rc32-topheading h1,.rc32-navlink,.rc32-button,.rc32-label,.rc32-infocard,.rc32-main h2,.rc32-main h3{color:var(--mv-fg,#f5f6ef)}
 .rc32-pagebanner .rc32-pagebanner-inner{position:relative;z-index:1}
+
+
+/* RC32 HF35: full-viewport and unified web/launcher visual polish */
+:root{--mv-space:8px;--mv-focus:#d4bb76}
+html{min-width:320px}
+.rc32-app{width:100%;min-width:0;min-height:100vh;min-height:100dvh}
+.rc32-content,.rc32-main,.rc32-main>.rc32-container{min-width:0}
+.rc32-main>.rc32-container{max-width:none}
+.rc32-main{padding:16px 24px 32px}
+.rc32-topbar{gap:16px}
+.rc32-navlink,.rc32-railink,.rc32-button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.rc32-main img,.rc32-topbar img,.rc32-sidebar img{max-width:100%}
+.rc32-topbar .rc32-icon,.rc32-sidebar .rc32-icon{flex-shrink:0}
+.rc32-pagebanner,.rc32-selectcard,.rc32-infocard,.rc32-panel{box-shadow:0 2px 12px #00000025}
+.rc32-main input,.rc32-main select,.rc32-main textarea{max-width:100%;min-width:0}
+.rc32-main button,.rc32-main a{touch-action:manipulation}
+@media(min-width:1800px){.rc32-main{padding-inline:32px}}
+@media(max-width:1250px){.rc32-main{padding:16px}}
+@media(max-width:700px){.rc32-main{padding:12px}.rc32-topbar{padding-inline:8px;gap:8px}.rc32-topheading h1{font-size:14px}.rc32-pagebanner{height:96px}}
+@media(max-width:480px){.rc32-main{padding:8px}.rc32-pagebanner{height:80px}.rc32-topbar{gap:4px}}
+@media(prefers-reduced-motion:reduce){.rc32-navlink,.rc32-railink,.rc32-button{transition:none}}
