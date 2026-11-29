@@ -77,3 +77,14 @@
  .rc32-servers .rc32-public-actions{padding:14px}
  .rc32-servers .rc32-public-credit{padding:0 14px 18px}
 }
+
+
+/* RC32 HF35: public Minecraft directory aligned with launcher panels */
+.rc32-servers .rc32-public{width:100%;max-width:none;margin-top:16px;border-color:#88734b;background:#17231b}
+.rc32-servers .rc32-public-row{min-width:0;border-color:#64714c;background:#26362b}
+.rc32-servers .rc32-public-list{min-width:0}
+.rc32-servers .rc32-public-tools input:focus-visible,.rc32-servers .rc32-public-tools select:focus-visible{outline:2px solid #d4bb76;outline-offset:2px}
+.rc32-servers .rc32-public-row:focus-within{border-color:#d4bb76}
+.rc32-servers .rc32-public-row-state{overflow-wrap:anywhere}
+.rc32-servers .rc32-public-banner{background-position:center 44%}
+@media(max-width:520px){.rc32-servers .rc32-public-row{grid-template-columns:40px minmax(0,1fr);column-gap:10px}.rc32-servers .rc32-public-controls{flex-wrap:wrap;min-width:0}}
