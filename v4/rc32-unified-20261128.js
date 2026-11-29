@@ -3,7 +3,7 @@
 (()=>{"use strict";
 const script=document.currentScript;
 const root=new URL("./",script.src);
-const sprite=new URL("assets/rc32-launcher-icons.svg",root);
+const sprite=new URL("../rc32/assets/rc32-hf29-source-icons.svg",root);
 const discordIcon=new URL("assets/rc32-discord-official.svg",root);
 const href=s=>new URL(s,root).href;
 const NS="http://www.w3.org/2000/svg";

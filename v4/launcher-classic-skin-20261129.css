@@ -1,0 +1,54 @@
+/* MINEVORA WWW classic layout — visual skin only; keep original structure, scripts, text and typography.
+   Colors and artwork aligned with launcher RC32 Medieval Forest. 2026-11-29 */
+:root{
+  --rc32-bg:#101612; --rc32-top:#16221a; --rc32-rail:#101b15;
+  --rc32-plate:#151d18; --rc32-surface:#1c2b22; --rc32-card:#26372b;
+  --rc32-hover:#304833; --rc32-dark:#171918; --rc32-line:#64714c;
+  --rc32-gold:#aa955d; --rc32-gold2:#d0b470; --rc32-green:#6dab67;
+  --rc32-green-light:#9ac87a; --rc32-ink:#f2f5ef; --rc32-muted:#c1cfc2;
+  --bg:#101612;--rail:#101b15;--panel:#26372b;--panel2:#1c2b22;
+  --border:#64714c;--gold:#d0b470;--green:#9ac87a;--text:#f2f5ef;--muted:#c1cfc2;
+  color-scheme:dark;
+}
+body{background-color:#101612;color:#f2f5ef}
+body .topbar{background-color:#16221a!important;border-bottom-color:#aa955d!important}
+body .mv-rail,body .rail{background-color:#101b15!important;border-color:#aa955d!important}
+body .mv-rail a[aria-current=page],body .rail a.selected,body .desktop-nav a[aria-current=page]{
+  background-color:#304833!important;border-color:#aa955d!important;color:#f2f5ef!important
+}
+body .mv-rail .rc32-inline-icon,body .rail .rc32-inline-icon,body .desktop-nav .rc32-inline-icon{
+  filter:none;flex-shrink:0
+}
+/* Card finishes: colors, outlines and shadows only — no geometry, order or content changes. */
+body :is(.mv26-tile,.mv-addon,.feature,.visual-choice,.download-card,.release-card,.mvg-card,.mvg-info,.mvg-detail,.slate-update-grid>*,.mv30-server-card,.server-card,.rc32-public-row,.stats>div,.submission-form,.notice){
+  background-color:#26372b!important;
+  border-color:#64714c!important;
+  box-shadow:0 4px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(226,244,216,.035)
+}
+body :is(.mv26-tile,.mv-addon,.feature,.visual-choice,.download-card,.release-card,.mvg-card,.mvg-info,.mvg-detail,.mv30-server-card,.server-card,.rc32-public-row):hover{
+  border-color:#aa955d!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.22)
+}
+body :is(.mv-match-control,.mv30-checker,.mv26-search input,.mv26-search select,.tools input,.tools select,.rc32-public-tools input,.rc32-public-tools select,.submission-form input,.submission-form select,.submission-form textarea){
+  background-color:#151d18!important;border-color:#64714c!important;color:#f2f5ef!important
+}
+body :is(.btn-primary,.btn.primary,.rc32-primary,.nav-cta){
+  background:linear-gradient(180deg,#9ac87a,#6dab67 50%,#3f7849)!important;
+  border-color:#d0b470!important;color:#10231a!important
+}
+body :is(.btn-secondary,.btn.secondary,.btn-ghost,.btn.outline,.small-btn){
+  background-color:#223128!important;border-color:#64714c!important;color:#f2f5ef!important
+}
+body :is(code,kbd,samp,.address,.server-address,.rc32-public-address){
+  background-color:#151d18;color:#d9eac6;border:1px solid #64714c;
+  border-radius:5px;padding:2px 6px;overflow-wrap:anywhere
+}
+body :is(.mv26-tile,.mv-addon,.mv30-server-card,.server-card,.rc32-public-row,.feature) svg{
+  flex-shrink:0
+}
+body :is(.rc32-public-tags>span,.tag,.chip,.mv30-server-chip){
+  background-color:#304833!important;border-color:#64714c!important;color:#e3deb9!important
+}
+body :is(.rc32-public-row,.server-card,.mv30-server-card) .rc32-inline-icon{filter:none}
+body :is(button,input,select,textarea,a):focus-visible{outline:2px solid #d0b470;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){body :is(.mv26-tile,.mv-addon,.server-card,.rc32-public-row){transition:none!important}}
