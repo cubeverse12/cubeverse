@@ -52,3 +52,84 @@ body :is(.rc32-public-tags>span,.tag,.chip,.mv30-server-chip){
 body :is(.rc32-public-row,.server-card,.mv30-server-card) .rc32-inline-icon{filter:none}
 body :is(button,input,select,textarea,a):focus-visible{outline:2px solid #d0b470;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){body :is(.mv26-tile,.mv-addon,.server-card,.rc32-public-row){transition:none!important}}
+
+/* RC32 HF37: medieval forest card grid and overflow / icon-size correction.
+   Layout polish only: existing links, catalogue scripts, forms and text are untouched. */
+html{overflow-x:clip}
+html body{background:#101612!important;color:#f2f5ef!important}
+body{overflow-wrap:break-word}
+body :is(main,.content,.wrap,.mv26-overview,.mv-addon-section,.mv30-server-section,.section,.hero,.mv-match-home){min-width:0;max-width:100%}
+body :is(.mv26-grid,.mv-addon-grid,.feature-grid,.visual-choice-grid,.mv30-server-grid,.cards,.slate-update-grid){min-width:0;width:100%;gap:16px!important;align-items:stretch}
+body .mv26-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body .mv-addon-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}
+body .feature-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body .visual-choice-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body .mv30-server-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body .shell .cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body :is(.mv26-grid,.mv-addon-grid,.feature-grid,.visual-choice-grid,.mv30-server-grid,.cards)>*{min-width:0;max-width:100%;box-sizing:border-box}
+body :is(.mv26-tile,.mv-addon,.feature,.visual-choice,.mv30-server-card,.server-card,.mvg-card,.download-card,.release-card){
+ border:1px solid #64714c!important;border-radius:8px!important;
+ background:#26372b!important;box-shadow:0 2px 10px rgba(0,0,0,.22)!important;
+ transform:none!important;
+}
+body .mv26-tile{display:grid!important;grid-template-columns:26px minmax(0,1fr) 12px!important;align-items:center!important;gap:12px!important;min-height:96px!important;height:auto!important;padding:16px!important}
+body .mv-addon-grid>.mv-addon{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:8px!important;min-height:118px!important;padding:16px!important}
+body .feature-grid>.feature{min-height:180px!important;padding:20px!important}
+body .mv30-server-grid>.mv30-server-card{min-height:0!important;padding:20px!important}
+body .visual-choice-grid>.visual-choice{padding:18px!important}
+body .mv26-tile :is(h3,p),body .feature :is(h3,p),body .mv-addon :is(strong,small),body .mv30-server-card :is(h3,p),body .server-card :is(h3,p){overflow-wrap:anywhere;min-width:0}
+body .mv26-tile h3{font-size:14px!important;line-height:1.35!important;margin:0 0 4px!important}
+body .mv26-tile p{font-size:12px!important;line-height:1.45!important;margin:0!important}
+body .mv-addon strong{font-size:14px!important;line-height:1.4!important}
+body .mv-addon small{font-size:12px!important;line-height:1.4!important}
+body .feature h3{font-size:15px!important;line-height:1.4!important}
+body .feature p{font-size:12px!important;line-height:1.5!important}
+body .mv30-server-card h3{font-size:16px!important}
+body .mv30-server-card p{font-size:13px!important;line-height:1.5!important}
+body .mv26-heading p,body .mv-addon-header p,body .mv30-server-head p{font-size:13px!important;line-height:1.55!important}
+body .mv26-kicker{font-size:11px!important;letter-spacing:.06em!important}
+body .mv26-heading .btn{font-size:13px!important;min-height:38px!important}
+body .mv26-metrics span{font-size:12px!important;min-height:0!important}
+body .mv-match-note>a{font-size:13px!important;min-height:38px!important}
+body :is(.mv26-tile,.mv-addon,.feature-icon) svg.rc32-card-icon{
+ width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;
+ min-height:24px!important;max-height:24px!important;flex:0 0 24px!important;
+ overflow:visible;display:block;fill:none;stroke:none;transform:none!important;
+}
+body .feature-icon{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;display:grid!important;place-items:center!important;border:1px solid #64714c!important;border-radius:8px!important;background:#304833!important}
+body :is(.mv26-tile,.mv-addon,.feature-icon) svg.rc32-card-icon use{stroke:none}
+body .mv-rail a svg,body .rail a svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:0 0 22px!important}
+body .desktop-nav a svg,body .rc32-toolbar a svg{width:19px!important;height:19px!important;max-width:19px!important;max-height:19px!important;flex:0 0 19px!important}
+body .mv-rail-brand img,body .rail-logo img{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;object-fit:contain!important}
+body .topbar .brand>img,body .rc32-brand-logo{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;object-fit:contain!important}
+body .mv30-server-icon,body .server-logo img,body .rc32-public-emblem img{max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+body :is(.mv-match-banner,.mv-medieval-hero){min-width:0;max-width:100%;overflow:hidden!important}
+body .mv-match-banner .mv-match-banner-art{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+ aspect-ratio:1533 / 361!important;max-height:430px!important;object-fit:contain!important;
+}
+body :is(.mv-match-preview,.preview-stage,.mvg-hero-visual,.pvp-scene){max-width:100%;min-width:0;overflow:hidden}
+body :is(.mv-match-preview,.preview-stage,.mvg-hero-visual) img{max-width:100%;height:auto;object-fit:contain}
+body .shell .hero-art{max-width:100%;min-width:0;background-size:cover}
+body .rc32-public-row{min-width:0;max-width:100%}
+body .rc32-public-row :is(img,svg){max-width:100%}
+body .shell .rc32-public-icon{width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important}
+body .server-card .server-logo{width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;flex:0 0 52px!important}
+body :is(.mv26-tile,.mv-addon,.feature,.visual-choice,.server-card,.mv30-server-card):hover{border-color:#aa955d!important;background-color:#2f4433!important}
+@media(max-width:1100px){
+ body .mv26-grid,body .feature-grid,body .visual-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .shell .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .mv-addon-grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))!important}
+}
+@media(max-width:760px){
+ body .mv26-grid,body .feature-grid,body .visual-choice-grid,body .mv30-server-grid,body .shell .cards{grid-template-columns:minmax(0,1fr)!important}
+ body .mv-addon-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body :is(.mv26-grid,.mv-addon-grid,.feature-grid,.visual-choice-grid,.mv30-server-grid,.cards){gap:12px!important}
+ body .feature-grid>.feature{min-height:0!important}
+ body .mv-match-banner .mv-match-banner-art{max-height:none!important}
+}
+@media(max-width:420px){
+ body .mv-addon-grid{grid-template-columns:1fr!important}
+ body .mv26-tile{padding:12px!important;min-height:82px!important}
+ body .mv-addon-grid>.mv-addon{min-height:88px!important;padding:12px!important}
+}
