@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 /* MINEVORA WWW RC32 / one true Medieval Forest layout.
    Rebuilt 2026-11-28 against launcher RC32 HF29 screenshots, using source artwork/icons.
    Zero dependency on historical website stylesheet overrides. */
@@ -150,3 +151,16 @@ html{min-width:320px}
 @media(max-width:700px){.rc32-main{padding:12px}.rc32-topbar{padding-inline:8px;gap:8px}.rc32-topheading h1{font-size:14px}.rc32-pagebanner{height:96px}}
 @media(max-width:480px){.rc32-main{padding:8px}.rc32-pagebanner{height:80px}.rc32-topbar{gap:4px}}
 @media(prefers-reduced-motion:reduce){.rc32-navlink,.rc32-railink,.rc32-button{transition:none}}
+
+/* RC32 HF36: Modern, launcher-aligned typography only. No structural or functional changes. */
+:root{--mv-font-ui:"Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-family:var(--mv-font-ui)}
+html,body,.rc32-app,.rc32-content,.rc32-main,.rc32-topbar,.rc32-sidebar,.rc32-status,button,input,select,textarea{font-family:var(--mv-font-ui)}
+body{font-size:13px;line-height:1.5;font-optical-sizing:auto;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.rc32-topheading h1{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.rc32-pagebanner h2,.rc32-main h2,.rc32-main h3{font-weight:700;letter-spacing:-.018em;line-height:1.3}
+.rc32-kicker,.rc32-label,.rc32-servers .eyebrow{font-weight:800;letter-spacing:.055em}
+.rc32-navlink,.rc32-railink,.rc32-button,.rc32-servers .btn{font-weight:700;letter-spacing:0}
+.rc32-main input,.rc32-main select,.rc32-main textarea,.rc32-lang{font-weight:500;letter-spacing:0}
+.rc32-infocard strong,.rc32-servers .stats strong{font-weight:750}
+.rc32-status,.rc32-wintitle{letter-spacing:.01em}
+@media(max-width:650px){.rc32-topheading h1{font-size:13px}}
