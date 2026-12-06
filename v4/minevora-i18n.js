@@ -823,7 +823,7 @@ const readLanguage=()=>{try{return localStorage.getItem(languageKey)==='en'?'en'
 const saveLanguage=(lang)=>{try{localStorage.setItem(languageKey,lang)}catch{}};
 const translateText=(value,lang)=>{if(lang!=='en')return value;const normalized=value.trim();const translated=Object.prototype.hasOwnProperty.call(dictionary,normalized)?dictionary[normalized]:undefined;return translated===undefined?value:value.replace(normalized,()=>translated)};
 function changeLanguage(lang){
- lang=lang==='en'?'en':'pl';document.documentElement.lang=lang;saveLanguage(lang);
+ lang=lang==='en'?'en':'pl';if(document.documentElement.lang!==lang)document.documentElement.lang=lang;saveLanguage(lang);
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
   const n=walker.currentNode;const p=n.parentElement;
@@ -858,15 +858,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const lang=readLanguage();changeLanguage(lang);
  document.querySelectorAll('[data-minevora-language]').forEach(el=>el.addEventListener('change',()=>changeLanguage(el.value)));
  document.addEventListener('click',event=>{if(event.target.closest('[data-demo-hud-toggle], [data-preview-theme], [data-preview-compact], [data-preview-motion]')){queueMicrotask(()=>changeLanguage(readLanguage()))}});
- // Translates content added later by interactive modules without changing app state.
- let updatePending=false;
- const observer=new MutationObserver(records=>{
-  if(!records.some(r=>r.addedNodes.length))return;
-  if(updatePending)return;
-  updatePending=true;
-  queueMicrotask(()=>{updatePending=false;changeLanguage(readLanguage());});
- });
- observer.observe(document.body,{childList:true,subtree:true});
+ // Avoid feedback loops between translation and DOM-mutating UI listeners.
+ // Dynamic modules retain their own language handlers; explicit language changes translate the page.
+
 
 });
 })();
